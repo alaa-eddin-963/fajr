@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Background -->
+    <radialGradient id="bg" cx="512" cy="560" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C4A42"/>
+      <stop offset="0.55" stop-color="#073B35"/>
+      <stop offset="1" stop-color="#042824"/>
+    </radialGradient>
+
+    <!-- Dawn sky inside the arch -->
+    <linearGradient id="sky" x1="0" y1="196" x2="0" y2="702" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#08413A"/>
+      <stop offset="0.55" stop-color="#11493D"/>
+      <stop offset="1" stop-color="#3E6141"/>
+    </linearGradient>
+
+    <!-- Sun -->
+    <radialGradient id="sun" cx="512" cy="600" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBE7B6"/>
+      <stop offset="0.45" stop-color="#F0CC86"/>
+      <stop offset="0.85" stop-color="#E8BD70"/>
+      <stop offset="1" stop-color="#D9A75A"/>
+    </radialGradient>
+
+    <!-- Atmospheric glow -->
+    <radialGradient id="glow" cx="512" cy="660" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8BD70" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#E8BD70" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#E8BD70" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rays fade outward -->
+    <radialGradient id="rayFade" cx="512" cy="640" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0.38" stop-color="#F3D392" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#F3D392" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gold frame -->
+    <linearGradient id="gold" x1="312" y1="196" x2="712" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6DDA2"/>
+      <stop offset="0.45" stop-color="#E8BD70"/>
+      <stop offset="1" stop-color="#C9954B"/>
+    </linearGradient>
+
+    <!-- Ground -->
+    <linearGradient id="ground" x1="0" y1="700" x2="0" y2="772" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A3F37"/>
+      <stop offset="1" stop-color="#052D28"/>
+    </linearGradient>
+
+    <!-- Light in the doorway -->
+    <linearGradient id="door" x1="0" y1="664" x2="0" y2="702" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6DCA0"/>
+      <stop offset="1" stop-color="#E2B064"/>
+    </linearGradient>
+
+    <!-- Arch shape (ogee / pointed Islamic arch) -->
+    <path id="arch" d="M312 770 V478
+             C312 372 400 318 458 276
+             C488 254 506 228 512 196
+             C518 228 536 254 566 276
+             C624 318 712 372 712 478
+             V770 Z"/>
+    <clipPath id="archClip"><use href="#arch"/></clipPath>
+
+    <filter id="raysoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+
+    <!-- Crescent (horns up) -->
+    <mask id="crescentMask" maskUnits="userSpaceOnUse" x="470" y="420" width="84" height="84">
+      <rect x="470" y="420" width="84" height="84" fill="#fff"/>
+      <circle cx="512" cy="450" r="18" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- ===== Background layer ===== -->
+  <g id="background">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+  </g>
+
+  <!-- ===== Foreground layer ===== -->
+  <g id="foreground" transform="translate(512 512) scale(0.88) translate(-512 -483)">
+    <!-- faint halo behind the arch -->
+    <use href="#arch" fill="#E8BD70" opacity="0.16" filter="url(#haze)"/>
+
+    <g clip-path="url(#archClip)">
+      <rect x="300" y="180" width="424" height="600" fill="url(#sky)"/>
+
+      <!-- glow -->
+      <circle cx="512" cy="660" r="300" fill="url(#glow)"/>
+
+      <!-- rays -->
+      <g fill="url(#rayFade)" filter="url(#raysoft)">
+        <path d="M512 640 L503 230 L521 230 Z"/>
+        <path d="M512 640 L384 266 L400 259 Z"/>
+        <path d="M512 640 L624 259 L640 266 Z"/>
+        <path d="M512 640 L292 352 L304 340 Z"/>
+        <path d="M512 640 L720 340 L732 352 Z"/>
+        <path d="M512 640 L270 470 L276 456 Z"/>
+        <path d="M512 640 L748 456 L754 470 Z"/>
+      </g>
+
+      <!-- sun -->
+      <circle cx="512" cy="640" r="156" fill="#F3D392" opacity="0.35" filter="url(#soft)"/>
+      <circle cx="512" cy="640" r="150" fill="url(#sun)"/>
+
+      <!-- horizon light line -->
+      <path d="M300 711 Q512 689 724 711" fill="none" stroke="#F3D392" stroke-width="4" opacity="0.55" filter="url(#soft)"/>
+
+      <!-- ground -->
+      <path d="M300 712 Q512 690 724 712 V790 H300 Z" fill="url(#ground)"/>
+
+      <!-- mosque silhouette -->
+      <g fill="#05302A">
+        <!-- body -->
+        <rect x="402" y="650" width="220" height="52" rx="2"/>
+        <!-- drum -->
+        <rect x="430" y="636" width="164" height="16" rx="2"/>
+        <!-- onion dome -->
+        <path d="M438 638
+                 C424 598 452 566 488 546
+                 C502 538 510 528 512 512
+                 C514 528 522 538 536 546
+                 C572 566 600 598 586 638 Z"/>
+        <!-- finial -->
+        <rect x="509" y="474" width="6" height="40" rx="2"/>
+        <circle cx="512" cy="502" r="7.5"/>
+        <circle cx="512" cy="462" r="21" mask="url(#crescentMask)"/>
+      </g>
+
+      <!-- doorway & windows lit by dawn -->
+      <path d="M498 702 V680 C498 672 505 666 512 662 C519 666 526 672 526 680 V702 Z" fill="url(#door)"/>
+      <path d="M447 702 V688 C447 683 451 679 455 677 C459 679 463 683 463 688 V702 Z" fill="url(#door)" opacity="0.85"/>
+      <path d="M561 702 V688 C561 683 565 679 569 677 C573 679 577 683 577 688 V702 Z" fill="url(#door)" opacity="0.85"/>
+    </g>
+
+    <!-- gold arch frame -->
+    <path d="M312 770 V478
+             C312 372 400 318 458 276
+             C488 254 506 228 512 196
+             C518 228 536 254 566 276
+             C624 318 712 372 712 478
+             V770"
+          fill="none" stroke="url(#gold)" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- base line -->
+    <path d="M312 770 H712" fill="none" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+  </g>
+</svg>

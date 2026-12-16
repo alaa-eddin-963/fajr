@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">فَجْر</string>
+    <string name="app_brand">فَجْر</string>
+
+    <string name="until_fajr">حتى الفجر</string>
+    <string name="until_sunrise">حتى الشروق</string>
+    <string name="fajr_time_now">حان وقت صلاة الفجر</string>
+    <string name="fajr">الفجر</string>
+    <string name="sunrise">الشروق</string>
+    <string name="estimated">تقديري</string>
+    <string name="showing_today">فجر اليوم</string>
+    <string name="showing_tomorrow">فجر الغد</string>
+    <string name="settings">الإعدادات</string>
+    <string name="back">رجوع</string>
+
+    <string name="welcome_title">تذكير هادئ بالفجر</string>
+    <string name="welcome_body">يُحسب وقتا الفجر والشروق على هاتفك حسب موقعك، ولا يغادر موقعك جهازك أبدًا.</string>
+    <string name="no_times_here">لا يمكن حساب أوقات الفجر في هذا الموقع اليوم</string>
+    <string name="location_failed">تعذّر تحديد موقعك. تأكد من تفعيل الموقع، أو أدخل الإحداثيات يدويًا.</string>
+    <string name="use_my_location">استخدم موقعي</string>
+    <string name="enter_manually">إدخال الإحداثيات</string>
+    <string name="manual_help">بالدرجات العشرية. الشمال والشرق موجبان، والجنوب والغرب سالبان.</string>
+    <string name="latitude">خط العرض</string>
+    <string name="longitude">خط الطول</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="section_location">الموقع</string>
+    <string name="no_location">لم يُحدَّد موقع</string>
+    <string name="update_location">تحديث الموقع</string>
+    <string name="locating">جارٍ التحديد…</string>
+
+    <string name="section_method">طريقة الحساب</string>
+    <string name="method_help">زاوية الشمس تحت الأفق التي يبدأ عندها الفجر الصادق. اختر الطريقة التي يعتمدها مسجدك.</string>
+    <string name="method_mwl">رابطة العالم الإسلامي</string>
+    <string name="method_umm_al_qura">أم القرى، مكة المكرمة</string>
+    <string name="method_egypt">الهيئة المصرية العامة للمساحة</string>
+    <string name="method_karachi">جامعة العلوم الإسلامية، كراتشي</string>
+    <string name="method_isna">الجمعية الإسلامية لأمريكا الشمالية</string>
+    <string name="method_diyanet">رئاسة الشؤون الدينية، تركيا</string>
+    <string name="method_gulf">منطقة الخليج</string>
+    <string name="method_jakim">جاكيم، ماليزيا</string>
+    <string name="method_singapore">المجلس الإسلامي، سنغافورة</string>
+    <string name="method_tehran">معهد الجيوفيزياء، طهران</string>
+
+    <string name="section_adjust">تعديل وقت الفجر</string>
+    <string name="adjust_help">قدّم الفجر أو أخّره بضع دقائق ليطابق تقويم مسجدك.</string>
+    <string name="minutes_signed">%+d دقيقة</string>
+    <string name="minutes_short">%d د</string>
+
+    <string name="section_reminders">التذكيرات</string>
+    <string name="remind_fajr">نبّهني عند الفجر</string>
+    <string name="remind_sunrise">نبّهني قبل الشروق</string>
+    <string name="remind_sunrise_before">قبل الشروق بـ</string>
+    <string name="exact_alarm_help">اسمح بالمنبّهات الدقيقة لتصل التذكيرات في وقتها تمامًا بدل أن تتأخر بضع دقائق.</string>
+    <string name="allow_exact_alarms">السماح بالمنبّهات الدقيقة</string>
+
+    <string name="channel_name">تذكيرات الفجر</string>
+    <string name="channel_description">وقت الفجر واقتراب الشروق</string>
+    <string name="notif_fajr_title">حان وقت صلاة الفجر</string>
+    <string name="notif_fajr_text">الشروق الساعة %1$s</string>
+    <string name="notif_sunrise_title">اقترب الشروق</string>
+    <string name="notif_sunrise_text">بقي نحو %1$d دقيقة لصلاة الفجر</string>
+
+    <string name="disclaimer">تُحسب الأوقات فلكيًا وقد تختلف دقيقة أو اثنتين عن مسجدك. عند الاختلاف، اتبع مسجدك.</string>
+</resources>

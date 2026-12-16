@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <group android:translateX="61.44" android:translateY="86.96" android:scaleX="0.88" android:scaleY="0.88">
+        <!-- arch frame -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="22" android:strokeLineJoin="round" android:strokeLineCap="round"
+            android:pathData="M312,770 V478 C312,372 400,318 458,276 C488,254 506,228 512,196 C518,228 536,254 566,276 C624,318 712,372 712,478 V770 Z" />
+        <!-- sun ring above the horizon -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="16" android:strokeLineCap="round"
+            android:pathData="M375,702 A150,150 0 0,1 649,702" />
+        <!-- rays -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="12" android:strokeLineCap="round"
+            android:pathData="M512,440 L512,330 M420,462 L380,380 M604,462 L644,380 M357,522 L330,505 M667,522 L694,505" />
+        <!-- horizon -->
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="12" android:pathData="M330,712 H694" />
+        <!-- mosque -->
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M402,650 H622 V702 H402 Z M430,636 H594 V652 H430 Z M438,638 C424,598 452,566 488,546 C502,538 510,528 512,512 C514,528 522,538 536,546 C572,566 600,598 586,638 Z M509,474 H515 V514 H509 Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M491,462 A21,21 0 1,0 533,462 A21,21 0 1,0 491,462 Z M494,450 A18,18 0 1,0 530,450 A18,18 0 1,0 494,450 Z" />
+    </group>
+</vector>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fajr</string>
+    <string name="app_brand">FAJR</string>
+
+    <string name="until_fajr">Until Fajr</string>
+    <string name="until_sunrise">Until sunrise</string>
+    <string name="fajr_time_now">It is time for Fajr</string>
+    <string name="fajr">Fajr</string>
+    <string name="sunrise">Sunrise</string>
+    <string name="estimated">estimated</string>
+    <string name="showing_today">Today\'s dawn</string>
+    <string name="showing_tomorrow">Tomorrow\'s dawn</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+
+    <string name="welcome_title">A quiet reminder for dawn</string>
+    <string name="welcome_body">Fajr and sunrise are worked out on your phone from where you are. Your location never leaves the device.</string>
+    <string name="no_times_here">Dawn times can\'t be worked out here today</string>
+    <string name="location_failed">Couldn\'t get your location. Check that location is on, or enter coordinates instead.</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="enter_manually">Enter coordinates</string>
+    <string name="manual_help">Decimal degrees. North and east are positive, south and west negative.</string>
+    <string name="latitude">Latitude</string>
+    <string name="longitude">Longitude</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="section_location">Location</string>
+    <string name="no_location">No location set</string>
+    <string name="update_location">Update location</string>
+    <string name="locating">Locating…</string>
+
+    <string name="section_method">Calculation method</string>
+    <string name="method_help">The angle of the sun below the horizon that marks true dawn. Choose the one your local mosque follows.</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_umm_al_qura">Umm al-Qura, Makkah</string>
+    <string name="method_egypt">Egyptian General Authority</string>
+    <string name="method_karachi">University of Islamic Sciences, Karachi</string>
+    <string name="method_isna">Islamic Society of North America</string>
+    <string name="method_diyanet">Diyanet, Turkey</string>
+    <string name="method_gulf">Gulf region</string>
+    <string name="method_jakim">JAKIM, Malaysia</string>
+    <string name="method_singapore">MUIS, Singapore</string>
+    <string name="method_tehran">Institute of Geophysics, Tehran</string>
+
+    <string name="section_adjust">Fajr adjustment</string>
+    <string name="adjust_help">Shift Fajr by a few minutes to match your mosque\'s timetable.</string>
+    <string name="minutes_signed">%+d min</string>
+    <string name="minutes_short">%d min</string>
+
+    <string name="section_reminders">Reminders</string>
+    <string name="remind_fajr">Notify me at Fajr</string>
+    <string name="remind_sunrise">Warn me before sunrise</string>
+    <string name="remind_sunrise_before">How long before sunrise</string>
+    <string name="exact_alarm_help">Allow exact alarms so reminders arrive on the minute rather than a few minutes late.</string>
+    <string name="allow_exact_alarms">Allow exact alarms</string>
+
+    <string name="channel_name">Dawn reminders</string>
+    <string name="channel_description">Fajr time and the approach of sunrise</string>
+    <string name="notif_fajr_title">It is time for Fajr</string>
+    <string name="notif_fajr_text">Sunrise is at %1$s</string>
+    <string name="notif_sunrise_title">Sunrise is near</string>
+    <string name="notif_sunrise_text">About %1$d minutes left to pray Fajr</string>
+
+    <string name="disclaimer">Times are calculated astronomically and may differ by a minute or two from your local mosque. When they differ, follow your mosque.</string>
+</resources>
