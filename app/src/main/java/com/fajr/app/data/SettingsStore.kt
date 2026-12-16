@@ -17,8 +17,6 @@ data class Settings(
     val method: CalculationMethod = CalculationMethod.DEFAULT,
     val fajrOffsetMinutes: Int = 0,
     val fajrReminder: Boolean = true,
-    val sunriseReminder: Boolean = true,
-    val sunriseReminderMinutes: Int = 15,
 ) {
     fun dawnTimes(date: LocalDate): DawnTimes? {
         val p = place ?: return null
@@ -54,8 +52,6 @@ class SettingsStore private constructor(context: Context) {
             method = CalculationMethod.fromName(prefs.getString(KEY_METHOD, null)),
             fajrOffsetMinutes = prefs.getInt(KEY_OFFSET, 0),
             fajrReminder = prefs.getBoolean(KEY_FAJR_REMINDER, true),
-            sunriseReminder = prefs.getBoolean(KEY_SUNRISE_REMINDER, true),
-            sunriseReminderMinutes = prefs.getInt(KEY_SUNRISE_MINUTES, 15),
         )
     }
 
@@ -71,8 +67,6 @@ class SettingsStore private constructor(context: Context) {
             putString(KEY_METHOD, s.method.name)
             putInt(KEY_OFFSET, s.fajrOffsetMinutes)
             putBoolean(KEY_FAJR_REMINDER, s.fajrReminder)
-            putBoolean(KEY_SUNRISE_REMINDER, s.sunriseReminder)
-            putInt(KEY_SUNRISE_MINUTES, s.sunriseReminderMinutes)
         }.apply()
     }
 
@@ -83,8 +77,6 @@ class SettingsStore private constructor(context: Context) {
         private const val KEY_METHOD = "method"
         private const val KEY_OFFSET = "fajr_offset"
         private const val KEY_FAJR_REMINDER = "fajr_reminder"
-        private const val KEY_SUNRISE_REMINDER = "sunrise_reminder"
-        private const val KEY_SUNRISE_MINUTES = "sunrise_minutes"
 
         @Volatile private var instance: SettingsStore? = null
 

@@ -15,7 +15,6 @@
     <string name="back">رجوع</string>
 
     <string name="welcome_title">تذكير هادئ بالفجر</string>
-    <string name="welcome_body">يُحسب وقتا الفجر والشروق على هاتفك حسب موقعك، ولا يغادر موقعك جهازك أبدًا.</string>
     <string name="no_times_here">لا يمكن حساب أوقات الفجر في هذا الموقع اليوم</string>
     <string name="location_failed">تعذّر تحديد موقعك. تأكد من تفعيل الموقع، أو أدخل الإحداثيات يدويًا.</string>
     <string name="use_my_location">استخدم موقعي</string>
@@ -47,21 +46,27 @@
     <string name="section_adjust">تعديل وقت الفجر</string>
     <string name="adjust_help">قدّم الفجر أو أخّره بضع دقائق ليطابق تقويم مسجدك.</string>
     <string name="minutes_signed">%+d دقيقة</string>
-    <string name="minutes_short">%d د</string>
 
     <string name="section_reminders">التذكيرات</string>
-    <string name="remind_fajr">نبّهني عند الفجر</string>
-    <string name="remind_sunrise">نبّهني قبل الشروق</string>
-    <string name="remind_sunrise_before">قبل الشروق بـ</string>
-    <string name="exact_alarm_help">اسمح بالمنبّهات الدقيقة لتصل التذكيرات في وقتها تمامًا بدل أن تتأخر بضع دقائق.</string>
     <string name="allow_exact_alarms">السماح بالمنبّهات الدقيقة</string>
 
-    <string name="channel_name">تذكيرات الفجر</string>
-    <string name="channel_description">وقت الفجر واقتراب الشروق</string>
     <string name="notif_fajr_title">حان وقت صلاة الفجر</string>
     <string name="notif_fajr_text">الشروق الساعة %1$s</string>
-    <string name="notif_sunrise_title">اقترب الشروق</string>
-    <string name="notif_sunrise_text">بقي نحو %1$d دقيقة لصلاة الفجر</string>
 
     <string name="disclaimer">تُحسب الأوقات فلكيًا وقد تختلف دقيقة أو اثنتين عن مسجدك. عند الاختلاف، اتبع مسجدك.</string>
+
+    <string name="welcome_body">يُحسب وقتا الفجر والشروق على هاتفك. ولا تُرسل إحداثياتك إلا إلى خدمة المواقع في أندرويد لمعرفة اسم مدينتك.</string>
+    <string name="remind_fajr">تشغيل الشاشة عند الفجر</string>
+    <string name="remind_help">تضيء الشاشة وحدها ويظهر عدّاد تنازلي حتى الشروق، بلا صوت ولا اهتزاز. وضع «الصمت التام» في الهاتف يمنع ذلك.</string>
+    <string name="exact_alarm_help">من دون المنبّهات الدقيقة قد تضيء الشاشة متأخرة.</string>
+    <string name="need_notifications">السماح بالإشعارات</string>
+    <string name="need_notifications_help">يحتاج أندرويد إلى السماح بالإشعارات حتى تضيء الشاشة.</string>
+    <string name="need_full_screen">السماح بملء الشاشة</string>
+    <string name="need_full_screen_help">ليظهر العدّاد فوق شاشة القفل.</string>
+    <string name="test_reminder">جرّبها الآن</string>
+    <string name="test_hint">اقفل هاتفك الآن، وستضيء الشاشة بعد ثوانٍ.</string>
+    <string name="setup_needed">أكمل إعداد شاشة الفجر</string>
+    <string name="close">إغلاق</string>
+    <string name="channel_dawn">شاشة الفجر</string>
+    <string name="channel_dawn_description">صامتة. تضيء الشاشة عند الفجر مع عدّاد حتى الشروق.</string>
 </resources>

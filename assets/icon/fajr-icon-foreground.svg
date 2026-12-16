@@ -84,7 +84,7 @@
   </g>
 
   <!-- ===== Foreground layer ===== -->
-  <g id="foreground" transform="translate(512 512) scale(0.88) translate(-512 -483)">
+  <g id="foreground" transform="translate(512 512) scale(0.74) translate(-512 -483)">
     <!-- faint halo behind the arch -->
     <use href="#arch" fill="#E8BD70" opacity="0.16" filter="url(#haze)"/>
 

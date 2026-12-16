@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,8 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,16 +49,24 @@ import com.fajr.app.prayer.CalculationMethod
 import com.fajr.app.ui.theme.Fajr
 import java.util.Locale
 
+/** System permissions the dawn screen needs before it can light up on time. */
+enum class DawnNeed(@StringRes val help: Int, @StringRes val action: Int) {
+    NOTIFICATIONS(R.string.need_notifications_help, R.string.need_notifications),
+    FULL_SCREEN(R.string.need_full_screen_help, R.string.need_full_screen),
+    EXACT_ALARM(R.string.exact_alarm_help, R.string.allow_exact_alarms),
+}
+
 @Composable
 fun SettingsScreen(
     settings: Settings,
-    exactAlarmsAllowed: Boolean,
+    missing: List<DawnNeed>,
     locating: Boolean,
     onBack: () -> Unit,
     onChange: ((Settings) -> Settings) -> Unit,
     onUpdateLocation: () -> Unit,
     onEnterManually: () -> Unit,
-    onAllowExactAlarms: () -> Unit,
+    onAllow: (DawnNeed) -> Unit,
+    onTest: () -> Unit,
 ) {
     Column(
         Modifier
@@ -75,7 +83,10 @@ fun SettingsScreen(
 
         Column(
             Modifier
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
+                .wrapContentWidth(Alignment.CenterHorizontally)
+                .widthIn(max = 640.dp)
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -150,29 +161,20 @@ fun SettingsScreen(
 
             Section(R.string.section_reminders) {
                 ToggleRow(R.string.remind_fajr, settings.fajrReminder) { v -> onChange { it.copy(fajrReminder = v) } }
-                ToggleRow(R.string.remind_sunrise, settings.sunriseReminder) { v -> onChange { it.copy(sunriseReminder = v) } }
-                if (settings.sunriseReminder) {
-                    Text(stringResource(R.string.remind_sunrise_before), style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(10, 15, 20, 30).forEach { min ->
-                            FilterChip(
-                                selected = settings.sunriseReminderMinutes == min,
-                                onClick = { onChange { it.copy(sunriseReminderMinutes = min) } },
-                                label = { Text(stringResource(R.string.minutes_short, min)) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = Fajr.Gold,
-                                    selectedLabelColor = Fajr.EmeraldDeep,
-                                    labelColor = Fajr.GoldPale,
-                                ),
-                            )
+                Text(stringResource(R.string.remind_help), style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
+                if (settings.fajrReminder) {
+                    missing.forEach { need ->
+                        HorizontalDivider(color = Fajr.Gold.copy(alpha = 0.12f))
+                        Text(stringResource(need.help), style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
+                        TextButton(onClick = { onAllow(need) }) {
+                            Text(stringResource(need.action), color = Fajr.Gold)
                         }
                     }
-                }
-                if ((settings.fajrReminder || settings.sunriseReminder) && !exactAlarmsAllowed) {
-                    HorizontalDivider(color = Fajr.Gold.copy(alpha = 0.12f))
-                    Text(stringResource(R.string.exact_alarm_help), style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
-                    TextButton(onClick = onAllowExactAlarms) {
-                        Text(stringResource(R.string.allow_exact_alarms), color = Fajr.Gold)
+                    if (settings.place != null && DawnNeed.NOTIFICATIONS !in missing) {
+                        HorizontalDivider(color = Fajr.Gold.copy(alpha = 0.12f))
+                        TextButton(onClick = onTest) {
+                            Text(stringResource(R.string.test_reminder), color = Fajr.Gold)
+                        }
                     }
                 }
             }

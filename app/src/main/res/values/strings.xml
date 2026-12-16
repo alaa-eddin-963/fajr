@@ -15,7 +15,6 @@
     <string name="back">Back</string>
 
     <string name="welcome_title">A quiet reminder for dawn</string>
-    <string name="welcome_body">Fajr and sunrise are worked out on your phone from where you are. Your location never leaves the device.</string>
     <string name="no_times_here">Dawn times can\'t be worked out here today</string>
     <string name="location_failed">Couldn\'t get your location. Check that location is on, or enter coordinates instead.</string>
     <string name="use_my_location">Use my location</string>
@@ -47,21 +46,27 @@
     <string name="section_adjust">Fajr adjustment</string>
     <string name="adjust_help">Shift Fajr by a few minutes to match your mosque\'s timetable.</string>
     <string name="minutes_signed">%+d min</string>
-    <string name="minutes_short">%d min</string>
 
     <string name="section_reminders">Reminders</string>
-    <string name="remind_fajr">Notify me at Fajr</string>
-    <string name="remind_sunrise">Warn me before sunrise</string>
-    <string name="remind_sunrise_before">How long before sunrise</string>
-    <string name="exact_alarm_help">Allow exact alarms so reminders arrive on the minute rather than a few minutes late.</string>
     <string name="allow_exact_alarms">Allow exact alarms</string>
 
-    <string name="channel_name">Dawn reminders</string>
-    <string name="channel_description">Fajr time and the approach of sunrise</string>
     <string name="notif_fajr_title">It is time for Fajr</string>
     <string name="notif_fajr_text">Sunrise is at %1$s</string>
-    <string name="notif_sunrise_title">Sunrise is near</string>
-    <string name="notif_sunrise_text">About %1$d minutes left to pray Fajr</string>
 
     <string name="disclaimer">Times are calculated astronomically and may differ by a minute or two from your local mosque. When they differ, follow your mosque.</string>
+
+    <string name="welcome_body">Fajr and sunrise are calculated on your phone. Your coordinates are only passed to Android\'s location service to find your city\'s name.</string>
+    <string name="remind_fajr">Light the screen at Fajr</string>
+    <string name="remind_help">The screen turns on by itself and counts down to sunrise. No sound and no vibration. Do Not Disturb set to total silence blocks it.</string>
+    <string name="exact_alarm_help">Without exact alarms the screen may light up late.</string>
+    <string name="need_notifications">Allow notifications</string>
+    <string name="need_notifications_help">Android needs notifications allowed to turn the screen on.</string>
+    <string name="need_full_screen">Allow full screen</string>
+    <string name="need_full_screen_help">Lets the countdown appear over the lock screen.</string>
+    <string name="test_reminder">Try it now</string>
+    <string name="test_hint">Lock your phone now. The screen will light up in a few seconds.</string>
+    <string name="setup_needed">Finish setting up the dawn screen</string>
+    <string name="close">Close</string>
+    <string name="channel_dawn">Dawn screen</string>
+    <string name="channel_dawn_description">Silent. Lights the screen at Fajr with a countdown to sunrise.</string>
 </resources>

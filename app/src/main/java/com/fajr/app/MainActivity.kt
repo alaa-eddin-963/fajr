@@ -4,10 +4,15 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings as AndroidSettings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -20,15 +25,17 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import com.fajr.app.reminder.ReminderReceiver
+import com.fajr.app.reminder.DawnScreen
 import com.fajr.app.reminder.ReminderScheduler
 import com.fajr.app.ui.DawnViewModel
+import com.fajr.app.ui.screens.DawnNeed
 import com.fajr.app.ui.screens.MainScreen
 import com.fajr.app.ui.screens.ManualLocationDialog
 import com.fajr.app.ui.screens.SettingsScreen
@@ -40,8 +47,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        ReminderReceiver.ensureChannel(this)
+        // The background is always dark, so the system bar icons must always be light.
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        DawnScreen.ensureChannel(this)
         ReminderScheduler.rescheduleAll(this)
 
         setContent {
@@ -51,20 +59,17 @@ class MainActivity : ComponentActivity() {
                 val locationFailed by viewModel.locationFailed.collectAsStateWithLifecycle()
                 var showSettings by rememberSaveable { mutableStateOf(false) }
                 var showManual by rememberSaveable { mutableStateOf(false) }
-                var exactAllowed by rememberSaveable { mutableStateOf(ReminderScheduler.canScheduleExact(this)) }
+                var missing by remember { mutableStateOf(missingPermissions()) }
 
                 // Re-check permissions when coming back from system settings.
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-                    val now = ReminderScheduler.canScheduleExact(this@MainActivity)
-                    if (now != exactAllowed) {
-                        exactAllowed = now
-                        ReminderScheduler.rescheduleAll(this@MainActivity)
-                    }
+                    missing = missingPermissions()
+                    ReminderScheduler.rescheduleAll(this@MainActivity)
                 }
 
                 val notificationPermission = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestPermission()
-                ) { }
+                ) { missing = missingPermissions() }
 
                 val locationPermission = rememberLauncherForActivityResult(
                     ActivityResultContracts.RequestMultiplePermissions()
@@ -90,19 +95,21 @@ class MainActivity : ComponentActivity() {
                     if (settingsOpen) {
                         SettingsScreen(
                             settings = state.settings,
-                            exactAlarmsAllowed = exactAllowed,
+                            missing = missing,
                             locating = locating,
                             onBack = { showSettings = false },
                             onChange = viewModel::update,
                             onUpdateLocation = useLocation,
                             onEnterManually = { showManual = true },
-                            onAllowExactAlarms = ::openExactAlarmSettings,
+                            onAllow = ::openPermissionSettings,
+                            onTest = ::testDawnScreen,
                         )
                     } else {
                         MainScreen(
                             state = state,
                             locating = locating,
                             locationFailed = locationFailed,
+                            needsPermission = state.settings.fajrReminder && missing.isNotEmpty(),
                             onUseLocation = useLocation,
                             onEnterManually = { showManual = true },
                             onOpenSettings = { showSettings = true },
@@ -139,11 +146,29 @@ class MainActivity : ComponentActivity() {
         launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    private fun openExactAlarmSettings() {
-        if (Build.VERSION.SDK_INT >= 31) {
-            startActivity(
-                Intent(AndroidSettings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))
+    private fun missingPermissions(): List<DawnNeed> = buildList {
+        if (!DawnScreen.canNotify(this@MainActivity)) add(DawnNeed.NOTIFICATIONS)
+        if (!DawnScreen.canUseFullScreen(this@MainActivity)) add(DawnNeed.FULL_SCREEN)
+        if (!ReminderScheduler.canScheduleExact(this@MainActivity)) add(DawnNeed.EXACT_ALARM)
+    }
+
+    private fun openPermissionSettings(need: DawnNeed) {
+        val app = Uri.parse("package:$packageName")
+        when {
+            need == DawnNeed.NOTIFICATIONS -> startActivity(
+                Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(AndroidSettings.EXTRA_APP_PACKAGE, packageName)
             )
+            need == DawnNeed.FULL_SCREEN && Build.VERSION.SDK_INT >= 34 ->
+                startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app))
+            need == DawnNeed.EXACT_ALARM && Build.VERSION.SDK_INT >= 31 ->
+                startActivity(Intent(AndroidSettings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, app))
         }
+    }
+
+    /** Leaves a few seconds to lock the phone, since the effect only shows with the screen off. */
+    private fun testDawnScreen() {
+        Toast.makeText(this, R.string.test_hint, Toast.LENGTH_LONG).show()
+        val context = applicationContext
+        Handler(Looper.getMainLooper()).postDelayed({ DawnScreen.show(context) }, 6_000)
     }
 }

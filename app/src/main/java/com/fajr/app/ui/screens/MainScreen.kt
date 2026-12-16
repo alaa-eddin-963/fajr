@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +44,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Date
 import java.util.Locale
@@ -55,6 +56,7 @@ fun MainScreen(
     state: DawnUiState,
     locating: Boolean,
     locationFailed: Boolean,
+    needsPermission: Boolean,
     onUseLocation: () -> Unit,
     onEnterManually: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -82,72 +84,71 @@ fun MainScreen(
 
             Spacer(Modifier.height(8.dp))
             DateLine()
-            Spacer(Modifier.weight(0.8f))
-
-            DawnArc(
-                phase = snapshot.phase,
-                progress = snapshot.progress,
-                modifier = Modifier.fillMaxWidth().aspectRatio(1.35f),
-            )
-
-            Text(
-                text = stringResource(
-                    when (snapshot.phase) {
-                        Phase.BEFORE_FAJR, Phase.DAY -> R.string.until_fajr
-                        Phase.FAJR_WINDOW -> R.string.until_sunrise
-                    }
-                ).uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                color = Fajr.Gold,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                text = formatCountdown(snapshot.remaining),
-                style = MaterialTheme.typography.displayLarge,
-                color = Fajr.Ivory,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-            if (snapshot.phase == Phase.FAJR_WINDOW) {
+            if (needsPermission) {
+                TextButton(onClick = onOpenSettings, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text(stringResource(R.string.setup_needed), color = Fajr.Gold)
+                }
+            }
+            DawnLayout(snapshot.phase, snapshot.progress) {
                 Text(
-                    stringResource(R.string.fajr_time_now),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Fajr.Muted,
+                    text = stringResource(
+                        when (snapshot.phase) {
+                            Phase.BEFORE_FAJR, Phase.DAY -> R.string.until_fajr
+                            Phase.FAJR_WINDOW -> R.string.until_sunrise
+                        }
+                    ).uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Fajr.Gold,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                 )
-            }
-
-            Spacer(Modifier.weight(1f))
-
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
-                TimeCard(
-                    label = stringResource(R.string.fajr),
-                    time = formatTime(snapshot.times.fajr, state.zone),
-                    highlighted = snapshot.phase != Phase.FAJR_WINDOW,
-                    note = if (snapshot.times.fajrEstimated) stringResource(R.string.estimated) else null,
-                    modifier = Modifier.weight(1f),
+                Text(
+                    text = formatCountdown(snapshot.remaining),
+                    style = MaterialTheme.typography.displayLarge,
+                    color = Fajr.Ivory,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
                 )
-                TimeCard(
-                    label = stringResource(R.string.sunrise),
-                    time = formatTime(snapshot.times.sunrise, state.zone),
-                    highlighted = snapshot.phase == Phase.FAJR_WINDOW,
-                    note = null,
-                    modifier = Modifier.weight(1f),
+                if (snapshot.phase == Phase.FAJR_WINDOW) {
+                    Text(
+                        stringResource(R.string.fajr_time_now),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Fajr.Muted,
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+
+                Spacer(Modifier.height(32.dp))
+
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    TimeCard(
+                        label = stringResource(R.string.fajr),
+                        time = formatTime(snapshot.times.fajr, state.zone),
+                        highlighted = snapshot.phase != Phase.FAJR_WINDOW,
+                        note = if (snapshot.times.fajrEstimated) stringResource(R.string.estimated) else null,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TimeCard(
+                        label = stringResource(R.string.sunrise),
+                        time = formatTime(snapshot.times.sunrise, state.zone),
+                        highlighted = snapshot.phase == Phase.FAJR_WINDOW,
+                        note = null,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = stringResource(
+                        if (snapshot.phase == Phase.DAY) R.string.showing_tomorrow else R.string.showing_today
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Fajr.Muted.copy(alpha = 0.7f),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
                 )
+                Spacer(Modifier.height(24.dp))
             }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = stringResource(
-                    if (snapshot.phase == Phase.DAY) R.string.showing_tomorrow else R.string.showing_today
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = Fajr.Muted.copy(alpha = 0.7f),
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(24.dp))
         }
     }
 }
@@ -177,7 +178,7 @@ private fun TopBar(placeName: String?, onOpenSettings: () -> Unit) {
 @Composable
 private fun DateLine() {
     val locale = Locale.getDefault()
-    val gregorian = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale)
+    val gregorian = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
         .format(java.time.LocalDate.now())
     val hijri = hijriDate(locale)
     Text(
@@ -227,12 +228,7 @@ private fun Welcome(
     onUseLocation: () -> Unit,
     onEnterManually: () -> Unit,
 ) {
-    Column(
-        Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        DawnArc(Phase.FAJR_WINDOW, 0.7f, Modifier.fillMaxWidth().aspectRatio(1.35f))
+    DawnLayout(Phase.FAJR_WINDOW, 0.7f) {
         Text(
             stringResource(if (noTimes) R.string.no_times_here else R.string.welcome_title),
             style = MaterialTheme.typography.headlineSmall,
@@ -260,6 +256,7 @@ private fun Welcome(
         OutlinedButton(onClick = onEnterManually, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text(stringResource(R.string.enter_manually), color = Fajr.GoldPale)
         }
+        Spacer(Modifier.height(24.dp))
     }
 }
 
@@ -269,4 +266,5 @@ fun formatCountdown(d: Duration): String {
 }
 
 fun formatTime(i: Instant, zone: ZoneId): String =
-    DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault()).format(i.atZone(zone))
+    DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(Locale.getDefault())
+        .withDecimalStyle(DecimalStyle.of(Locale.getDefault())).format(i.atZone(zone))
