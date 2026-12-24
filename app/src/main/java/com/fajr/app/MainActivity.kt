@@ -38,8 +38,11 @@ import com.fajr.app.ui.DawnViewModel
 import com.fajr.app.ui.screens.DawnNeed
 import com.fajr.app.ui.screens.MainScreen
 import com.fajr.app.ui.screens.ManualLocationDialog
+import com.fajr.app.ui.screens.ReportScreen
 import com.fajr.app.ui.screens.SettingsScreen
 import com.fajr.app.ui.theme.FajrTheme
+
+private enum class Screen { MAIN, SETTINGS, REPORT }
 
 class MainActivity : ComponentActivity() {
 
@@ -57,7 +60,7 @@ class MainActivity : ComponentActivity() {
                 val state by viewModel.state.collectAsStateWithLifecycle()
                 val locating by viewModel.locating.collectAsStateWithLifecycle()
                 val locationFailed by viewModel.locationFailed.collectAsStateWithLifecycle()
-                var showSettings by rememberSaveable { mutableStateOf(false) }
+                var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
                 var showManual by rememberSaveable { mutableStateOf(false) }
                 var missing by remember { mutableStateOf(missingPermissions()) }
 
@@ -85,34 +88,41 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                BackHandler(enabled = showSettings) { showSettings = false }
+                BackHandler(enabled = screen != Screen.MAIN) { screen = Screen.MAIN }
 
                 AnimatedContent(
-                    targetState = showSettings,
+                    targetState = screen,
                     transitionSpec = { fadeIn() togetherWith fadeOut() },
                     label = "screen",
-                ) { settingsOpen ->
-                    if (settingsOpen) {
-                        SettingsScreen(
+                ) { shown ->
+                    when (shown) {
+                        Screen.SETTINGS -> SettingsScreen(
                             settings = state.settings,
                             missing = missing,
                             locating = locating,
-                            onBack = { showSettings = false },
+                            onBack = { screen = Screen.MAIN },
                             onChange = viewModel::update,
                             onUpdateLocation = useLocation,
                             onEnterManually = { showManual = true },
                             onAllow = ::openPermissionSettings,
                             onTest = ::testDawnScreen,
                         )
-                    } else {
-                        MainScreen(
+                        Screen.REPORT -> ReportScreen(
+                            log = state.log,
+                            latest = state.latestFajr,
+                            onBack = { screen = Screen.MAIN },
+                            onAnswer = viewModel::answer,
+                        )
+                        Screen.MAIN -> MainScreen(
                             state = state,
                             locating = locating,
                             locationFailed = locationFailed,
                             needsPermission = state.settings.fajrReminder && missing.isNotEmpty(),
                             onUseLocation = useLocation,
                             onEnterManually = { showManual = true },
-                            onOpenSettings = { showSettings = true },
+                            onOpenSettings = { screen = Screen.SETTINGS },
+                            onOpenReport = { screen = Screen.REPORT },
+                            onAnswer = viewModel::answer,
                         )
                     }
                 }

@@ -13,6 +13,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.fajr.app.log.PrayerLog
+import com.fajr.app.log.PrayerStatus
 import com.fajr.app.prayer.Phase
 import com.fajr.app.reminder.DawnScreen
 import com.fajr.app.ui.screens.DawnCountdownScreen
@@ -63,6 +65,11 @@ class DawnActivity : ComponentActivity() {
                     progress = (passed.toFloat() / window).coerceIn(0f, 1f),
                     sunrise = times.sunrise,
                     zone = ZoneId.systemDefault(),
+                    onPrayed = {
+                        val day = times.sunrise.atZone(ZoneId.systemDefault()).toLocalDate()
+                        PrayerLog.get(this).set(day, PrayerStatus.ON_TIME)
+                        close()
+                    },
                     onClose = ::close,
                 )
             }

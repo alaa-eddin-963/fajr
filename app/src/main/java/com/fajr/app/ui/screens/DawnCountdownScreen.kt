@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -30,6 +32,7 @@ fun DawnCountdownScreen(
     progress: Float,
     sunrise: Instant,
     zone: ZoneId,
+    onPrayed: () -> Unit,
     onClose: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize().background(ScreenBackground).safeDrawingPadding()) {
@@ -45,10 +48,24 @@ fun DawnCountdownScreen(
                 style = MaterialTheme.typography.bodyMedium, color = Fajr.Muted,
             )
             Spacer(Modifier.height(40.dp))
+            // Hidden when the screen is only being tried out at another time of day.
+            if (isFajrTime) {
+                PrayedButton(onPrayed)
+                Spacer(Modifier.height(12.dp))
+            }
             OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().height(52.dp)) {
                 Text(stringResource(R.string.close), color = Fajr.GoldPale)
             }
             Spacer(Modifier.height(24.dp))
         }
     }
+}
+
+@Composable
+fun PrayedButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        colors = ButtonDefaults.buttonColors(containerColor = Fajr.Gold, contentColor = Fajr.EmeraldDeep),
+        modifier = Modifier.fillMaxWidth().height(52.dp),
+    ) { Text(stringResource(R.string.i_prayed)) }
 }

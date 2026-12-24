@@ -30,11 +30,13 @@ class ReminderReceiver : BroadcastReceiver() {
         if (intent.action == ACTION_FAJR && DawnScreen.snapshot(context)?.phase == Phase.FAJR_WINDOW) {
             DawnScreen.show(context)
         }
+        if (intent.action == ACTION_BEDTIME) BedtimeReminder.show(context)
         ReminderScheduler.rescheduleAll(context)
     }
 
     companion object {
         const val ACTION_FAJR = "com.fajr.app.REMINDER_FAJR"
+        const val ACTION_BEDTIME = "com.fajr.app.REMINDER_BEDTIME"
     }
 }
 

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
@@ -30,6 +31,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -37,11 +42,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fajr.app.R
+import com.fajr.app.log.PrayerStatus
 import com.fajr.app.prayer.Phase
 import com.fajr.app.ui.DawnUiState
 import com.fajr.app.ui.theme.Fajr
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
@@ -60,6 +67,8 @@ fun MainScreen(
     onUseLocation: () -> Unit,
     onEnterManually: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenReport: () -> Unit,
+    onAnswer: (LocalDate, PrayerStatus?) -> Unit,
 ) {
     Box(
         Modifier
@@ -68,7 +77,7 @@ fun MainScreen(
             .safeDrawingPadding()
     ) {
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
-            TopBar(state.settings.place?.name, onOpenSettings)
+            TopBar(state.settings.place?.name, onOpenReport, onOpenSettings)
 
             val snapshot = state.snapshot
             if (state.settings.place == null || snapshot == null) {
@@ -119,7 +128,11 @@ fun MainScreen(
                     )
                 }
 
-                Spacer(Modifier.height(32.dp))
+                Spacer(Modifier.height(24.dp))
+                if (snapshot.phase != Phase.BEFORE_FAJR) {
+                    CheckIn(state.today, state.log[state.today], snapshot.phase == Phase.FAJR_WINDOW, onAnswer)
+                    Spacer(Modifier.height(16.dp))
+                }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.fillMaxWidth()) {
                     TimeCard(
@@ -153,8 +166,44 @@ fun MainScreen(
     }
 }
 
+/** This morning's Fajr: one tap while there is still time, a question once the sun is up. */
 @Composable
-private fun TopBar(placeName: String?, onOpenSettings: () -> Unit) {
+private fun CheckIn(today: LocalDate, status: PrayerStatus?, inWindow: Boolean, onAnswer: (LocalDate, PrayerStatus?) -> Unit) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    if (status == null && inWindow) {
+        PrayedButton { onAnswer(today, PrayerStatus.ON_TIME) }
+    } else {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Fajr.EmeraldDeep.copy(alpha = 0.4f), RoundedCornerShape(20.dp))
+                .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        ) {
+            Text(
+                stringResource(
+                    when (status) {
+                        null -> R.string.did_you_pray_today
+                        PrayerStatus.ON_TIME -> R.string.answered_on_time
+                        PrayerStatus.MADE_UP -> R.string.answered_made_up
+                        PrayerStatus.MISSED -> R.string.answered_missed
+                        PrayerStatus.EXCUSED -> R.string.answered_excused
+                    }
+                ),
+                style = MaterialTheme.typography.bodyMedium, color = Fajr.Ivory, modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = { asking = true }) {
+                Text(stringResource(if (status == null) R.string.answer else R.string.change), color = Fajr.Gold)
+            }
+        }
+    }
+    if (asking) {
+        AnswerDialog(today, status, onDismiss = { asking = false }) { onAnswer(today, it); asking = false }
+    }
+}
+
+@Composable
+private fun TopBar(placeName: String?, onOpenReport: () -> Unit, onOpenSettings: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -168,6 +217,9 @@ private fun TopBar(placeName: String?, onOpenSettings: () -> Unit) {
                     Text(placeName, style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
                 }
             }
+        }
+        IconButton(onClick = onOpenReport) {
+            Icon(Icons.Filled.DateRange, stringResource(R.string.my_fajr), tint = Fajr.GoldPale)
         }
         IconButton(onClick = onOpenSettings) {
             Icon(Icons.Filled.Settings, stringResource(R.string.settings), tint = Fajr.GoldPale)
