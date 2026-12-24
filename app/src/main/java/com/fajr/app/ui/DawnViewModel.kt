@@ -7,8 +7,12 @@ import com.fajr.app.data.Place
 import com.fajr.app.data.Settings
 import com.fajr.app.data.SettingsStore
 import com.fajr.app.location.LocationProvider
+import com.fajr.app.log.PrayerLog
+import com.fajr.app.log.PrayerStatus
 import com.fajr.app.prayer.DawnPhaseResolver
 import com.fajr.app.prayer.DawnSnapshot
+import com.fajr.app.prayer.Phase
+import com.fajr.app.reminder.DawnScreen
 import com.fajr.app.reminder.ReminderScheduler
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,17 +24,24 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 data class DawnUiState(
     val settings: Settings,
     val snapshot: DawnSnapshot?,
     val zone: ZoneId,
-)
+    val today: LocalDate,
+    val log: Map<LocalDate, PrayerStatus>,
+) {
+    /** The most recent morning whose Fajr has entered: before Fajr, that is still yesterday. */
+    val latestFajr: LocalDate get() = if (snapshot?.phase == Phase.BEFORE_FAJR) today.minusDays(1) else today
+}
 
 class DawnViewModel(app: Application) : AndroidViewModel(app) {
 
     private val store = SettingsStore.get(app)
+    private val log = PrayerLog.get(app)
     private val locations = LocationProvider(app)
 
     /** Ticks once a second, aligned to the wall-clock second so the countdown never skips. */
@@ -42,17 +53,19 @@ class DawnViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    val state: StateFlow<DawnUiState> = combine(store.settings, clock) { settings, now ->
+    val state: StateFlow<DawnUiState> = combine(store.settings, log.entries, clock) { settings, entries, now ->
         val zone = ZoneId.systemDefault()
         DawnUiState(
             settings = settings,
             snapshot = DawnPhaseResolver.resolve(now, zone) { settings.dawnTimes(it) },
             zone = zone,
+            today = now.atZone(zone).toLocalDate(),
+            log = entries,
         )
     }.stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
-        DawnUiState(store.current, null, ZoneId.systemDefault()),
+        DawnUiState(store.current, null, ZoneId.systemDefault(), LocalDate.now(), log.entries.value),
     )
 
     private val _locating = MutableStateFlow(false)
@@ -82,6 +95,12 @@ class DawnViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun setPlace(place: Place) = update { it.copy(place = place) }
+
+    fun answer(day: LocalDate, status: PrayerStatus?) {
+        log.set(day, status)
+        // Once today is answered, the dawn banner has nothing left to say.
+        if (status != null && day == LocalDate.now()) DawnScreen.dismiss(getApplication())
+    }
 
     fun update(transform: (Settings) -> Settings) {
         store.update(transform)

@@ -17,6 +17,10 @@ data class Settings(
     val method: CalculationMethod = CalculationMethod.DEFAULT,
     val fajrOffsetMinutes: Int = 0,
     val fajrReminder: Boolean = true,
+    val bedtimeReminder: Boolean = true,
+    /** Minutes after midnight. */
+    val bedtimeMinutes: Int = 22 * 60,
+    val bedtimeSound: Boolean = true,
 ) {
     fun dawnTimes(date: LocalDate): DawnTimes? {
         val p = place ?: return null
@@ -52,6 +56,9 @@ class SettingsStore private constructor(context: Context) {
             method = CalculationMethod.fromName(prefs.getString(KEY_METHOD, null)),
             fajrOffsetMinutes = prefs.getInt(KEY_OFFSET, 0),
             fajrReminder = prefs.getBoolean(KEY_FAJR_REMINDER, true),
+            bedtimeReminder = prefs.getBoolean(KEY_BEDTIME_REMINDER, true),
+            bedtimeMinutes = prefs.getInt(KEY_BEDTIME_MINUTES, 22 * 60),
+            bedtimeSound = prefs.getBoolean(KEY_BEDTIME_SOUND, true),
         )
     }
 
@@ -67,6 +74,9 @@ class SettingsStore private constructor(context: Context) {
             putString(KEY_METHOD, s.method.name)
             putInt(KEY_OFFSET, s.fajrOffsetMinutes)
             putBoolean(KEY_FAJR_REMINDER, s.fajrReminder)
+            putBoolean(KEY_BEDTIME_REMINDER, s.bedtimeReminder)
+            putInt(KEY_BEDTIME_MINUTES, s.bedtimeMinutes)
+            putBoolean(KEY_BEDTIME_SOUND, s.bedtimeSound)
         }.apply()
     }
 
@@ -77,6 +87,9 @@ class SettingsStore private constructor(context: Context) {
         private const val KEY_METHOD = "method"
         private const val KEY_OFFSET = "fajr_offset"
         private const val KEY_FAJR_REMINDER = "fajr_reminder"
+        private const val KEY_BEDTIME_REMINDER = "bedtime_reminder"
+        private const val KEY_BEDTIME_MINUTES = "bedtime_minutes"
+        private const val KEY_BEDTIME_SOUND = "bedtime_sound"
 
         @Volatile private var instance: SettingsStore? = null
 

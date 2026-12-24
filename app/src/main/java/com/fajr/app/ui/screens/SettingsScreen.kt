@@ -47,6 +47,10 @@ import com.fajr.app.R
 import com.fajr.app.data.Settings
 import com.fajr.app.prayer.CalculationMethod
 import com.fajr.app.ui.theme.Fajr
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /** System permissions the dawn screen needs before it can light up on time. */
@@ -179,6 +183,33 @@ fun SettingsScreen(
                 }
             }
 
+            Section(R.string.section_bedtime) {
+                ToggleRow(R.string.remind_bedtime, settings.bedtimeReminder) { v -> onChange { it.copy(bedtimeReminder = v) } }
+                Text(stringResource(R.string.bedtime_help), style = MaterialTheme.typography.bodySmall, color = Fajr.Muted)
+                if (settings.bedtimeReminder) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { onChange { it.copy(bedtimeMinutes = shiftBedtime(it.bedtimeMinutes, -15)) } }) {
+                            Text("−", style = MaterialTheme.typography.headlineSmall, color = Fajr.Gold)
+                        }
+                        Text(
+                            formatMinutes(settings.bedtimeMinutes),
+                            color = Fajr.Ivory, modifier = Modifier.width(120.dp),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        )
+                        TextButton(onClick = { onChange { it.copy(bedtimeMinutes = shiftBedtime(it.bedtimeMinutes, 15)) } }) {
+                            Text("+", style = MaterialTheme.typography.headlineSmall, color = Fajr.Gold)
+                        }
+                    }
+                    ToggleRow(R.string.bedtime_sound, settings.bedtimeSound) { v -> onChange { it.copy(bedtimeSound = v) } }
+                    // Already listed in the section above while the dawn screen is on.
+                    if (!settings.fajrReminder && DawnNeed.NOTIFICATIONS in missing) {
+                        TextButton(onClick = { onAllow(DawnNeed.NOTIFICATIONS) }) {
+                            Text(stringResource(R.string.need_notifications), color = Fajr.Gold)
+                        }
+                    }
+                }
+            }
+
             Text(
                 stringResource(R.string.disclaimer),
                 style = MaterialTheme.typography.bodySmall,
@@ -271,6 +302,19 @@ fun ManualLocationDialog(onDismiss: () -> Unit, onConfirm: (Double, Double) -> U
 /** Coordinates read left to right in every language; the isolate keeps minus signs in place in Arabic. */
 private fun coordinates(lat: Double, lng: Double): String =
     "\u2066" + String.format(Locale.US, "%.4f°, %.4f°", lat, lng) + "\u2069"
+
+/** Moves bedtime within 6 PM to 1 AM, counting through midnight. */
+private fun shiftBedtime(minutes: Int, by: Int): Int {
+    val day = 24 * 60
+    val evening = if (minutes < 12 * 60) minutes + day else minutes
+    return (evening + by).coerceIn(18 * 60, 25 * 60) % day
+}
+
+private fun formatMinutes(minutes: Int): String {
+    val locale = Locale.getDefault()
+    return DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
+        .withDecimalStyle(DecimalStyle.of(locale)).format(LocalTime.of(minutes / 60, minutes % 60))
+}
 
 private fun formatAngle(a: Double): String =
     if (a % 1.0 == 0.0) a.toInt().toString() else a.toString()

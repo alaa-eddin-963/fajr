@@ -69,4 +69,57 @@
     <string name="close">إغلاق</string>
     <string name="channel_dawn">شاشة الفجر</string>
     <string name="channel_dawn_description">صامتة. تضيء الشاشة عند الفجر مع عدّاد حتى الشروق.</string>
+
+    <string name="my_fajr">فجري</string>
+    <string name="i_prayed">صلّيت</string>
+    <string name="did_you_pray">هل صلّيت الفجر؟</string>
+    <string name="did_you_pray_today">هل صلّيت الفجر اليوم؟</string>
+    <string name="answer">أجب</string>
+    <string name="change">تغيير</string>
+    <string name="clear_answer">مسح</string>
+    <string name="status_on_time">في وقتها</string>
+    <string name="status_made_up">قضاء</string>
+    <string name="status_missed">فاتتني</string>
+    <string name="status_excused">معذور</string>
+    <string name="status_none">بلا إجابة</string>
+    <string name="excused_help">كالحيض. لا يُحتسب أبدًا.</string>
+    <string name="answered_on_time">صلّيت في الوقت. تقبّل الله.</string>
+    <string name="answered_made_up">صلّيتها قضاءً. تقبّل الله.</string>
+    <string name="answered_missed">غدًا فجر جديد.</string>
+    <string name="answered_excused">معذور اليوم.</string>
+    <string name="report_count">%1$d من %2$d</string>
+    <string name="report_count_label">صباحًا في الوقت</string>
+    <string name="report_previous">الشهر السابق: %1$d من %2$d</string>
+    <string name="report_empty">لم يُسجَّل أي صباح في هذا الشهر بعد.</string>
+    <string name="report_help">المس أي يوم من الأيام السبعة الأخيرة لإضافة إجابة أو تصحيحها. سجلّك لا يُرفع ولا يُشارَك.</string>
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="section_bedtime">قبل النوم</string>
+    <string name="remind_bedtime">تذكير وقت النوم</string>
+    <string name="bedtime_help">إشعار يخبرك بموعد الفجر وكم بقي لك من النوم.</string>
+    <string name="bedtime_sound">تشغيل صوت</string>
+    <string name="bedtime_title">الفجر الساعة %1$s</string>
+    <string name="channel_bedtime">تذكير وقت النوم</string>
+    <string name="channel_bedtime_silent">تذكير وقت النوم (صامت)</string>
+    <string name="hadith_two_rakahs">«ركعتا الفجر خير من الدنيا وما فيها» رواه مسلم</string>
+    <string name="hadith_protection">«من صلّى الصبح فهو في ذمّة الله» رواه مسلم</string>
+    <string name="hadith_two_cool">«من صلّى البردين دخل الجنة» متفق عليه، والبردان: الفجر والعصر</string>
+
+    <plurals name="bedtime_text">
+        <item quantity="zero">نم الآن لتنام نحو %d ساعة.</item>
+        <item quantity="one">نم الآن لتنام نحو ساعة.</item>
+        <item quantity="two">نم الآن لتنام نحو ساعتين.</item>
+        <item quantity="few">نم الآن لتنام نحو %d ساعات.</item>
+        <item quantity="many">نم الآن لتنام نحو %d ساعة.</item>
+        <item quantity="other">نم الآن لتنام نحو %d ساعة.</item>
+    </plurals>
+
+    <plurals name="report_streak">
+        <item quantity="zero">%d صباح متتالٍ</item>
+        <item quantity="one">صباح واحد</item>
+        <item quantity="two">صباحان متتاليان</item>
+        <item quantity="few">%d صباحات متتالية</item>
+        <item quantity="many">%d صباحًا متتاليًا</item>
+        <item quantity="other">%d صباح متتالٍ</item>
+    </plurals>
 </resources>

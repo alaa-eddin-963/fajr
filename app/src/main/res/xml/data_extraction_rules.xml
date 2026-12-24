@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+. The prayer log stays out of the cloud, but moves along to a new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="fajr_prayer_log.xml" />
+    </cloud-backup>
+</data-extraction-rules>
